@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Laly's Smoke Shop — Tobacconist of Upper Gage & Fennell, Hamilton</title>
+<meta name="description" content="Family-owned tobacconist in Hamilton, Ontario since 1992. Cigars, pipes, humidors, Zippo lighters, hookah, electronic cigarettes and more." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Cinzel', 'serif'],
+          serif: ['"Cormorant Garamond"', 'serif'],
+          sans: ['Manrope', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          ink:     '#0c0805',
+          tobacco: '#16100a',
+          mahogany:'#2a1810',
+          ember:   '#5a3a1e',
+          brass:   '#c9a55a',
+          gold:    '#e7c982',
+          cream:   '#f4ead5',
+          parch:   '#d9c89a',
+          muted:   '#8a7a5e',
+          rule:    '#3a2a1c',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0c0805;
+    color: #f4ead5;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse at top, rgba(201,165,90,0.10), transparent 60%),
+      radial-gradient(ellipse at bottom right, rgba(90,58,30,0.18), transparent 55%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.78  0 0 0 0 0.45  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .font-display { font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+  .font-serif   { font-family: 'Cormorant Garamond', serif; }
+  .font-sans    { font-family: 'Manrope', system-ui, sans-serif; }
+
+  .smoke {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    opacity: .35;
+    pointer-events: none;
+  }
+  .smoke.a { width: 520px; height: 520px; background: radial-gradient(circle, rgba(201,165,90,.55), transparent 65%); top: -180px; left: -120px; }
+  .smoke.b { width: 620px; height: 620px; background: radial-gradient(circle, rgba(90,58,30,.6), transparent 65%); top: 8%; right: -200px; }
+  .smoke.c { width: 480px; height: 480px; background: radial-gradient(circle, rgba(231,201,130,.25), transparent 65%); bottom: -160px; left: 18%; }
+
+  .grain::after {
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: .22;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='0.6'/></svg>");
+  }
+
+  .hairline { background: linear-gradient(90deg, transparent, #c9a55a55 20%, #c9a55a 50%, #c9a55a55 80%, transparent); height: 1px; }
+
+  .brass-text {
+    background: linear-gradient(180deg, #fff5dc 0%, #f4ead5 30%, #e7c982 65%, #d9b06a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .seal {
+    width: 96px; height: 96px;
+    border: 1px solid #c9a55a;
+    border-radius: 9999px;
+    display: grid; place-items: center;
+    position: relative;
+    background: rgba(12,8,5,0.7);
+    backdrop-filter: blur(4px);
+  }
+  .seal::before { content:""; position:absolute; inset:6px; border:1px solid #c9a55a55; border-radius:9999px; }
+
+  .ornament { color: #c9a55a; letter-spacing: .5em; }
+
+  .cycle-word {
+    position: absolute; left: 0; right: 0; top: 0;
+    padding-bottom: 0.3em;
+    opacity: 0; transform: translateY(60px);
+    transition: opacity .6s ease, transform .6s ease;
+    font-style: italic;
+    background: linear-gradient(180deg, #fff5dc 0%, #f4ead5 30%, #e7c982 65%, #d9b06a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow:
+      0 0 40px rgba(0,0,0,0.95),
+      0 0 20px rgba(0,0,0,0.9),
+      0 6px 14px rgba(0,0,0,0.85);
+  }
+  .cycle-word.active { opacity: 1; transform: translateY(0); }
+
+  .bento {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(22,16,10,.85), rgba(12,8,5,.95));
+    border: 1px solid #2a1c10;
+    box-shadow: inset 0 1px 0 rgba(201,165,90,.12);
+    transition: transform .5s ease, border-color .5s ease, box-shadow .5s ease;
+  }
+  .bento:hover { transform: translateY(-3px); border-color: #c9a55a55; box-shadow: 0 30px 60px -30px rgba(201,165,90,.25), inset 0 1px 0 rgba(201,165,90,.18); }
+  .bento .eyebrow { font-family: 'Manrope', sans-serif; font-size: 10px; letter-spacing: .35em; text-transform: uppercase; color: #c9a55a; }
+  .bento .title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.6rem, 2.2vw, 2.4rem); line-height: 1.05; color: #f4ead5; }
+  .bento .desc { color: #cbb98e; font-family: 'Manrope', sans-serif; font-size: 13px; line-height: 1.7; }
+
+  .bento-img {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    transition: transform 1.4s ease, filter 1.4s ease;
+    filter: sepia(0.35) saturate(1.1) brightness(0.6) contrast(1.05);
+  }
+  .bento:hover .bento-img { transform: scale(1.1); filter: sepia(0.45) saturate(1.2) brightness(0.7) contrast(1.08); }
+  .bento-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(0deg, rgba(12,8,5,0.96) 0%, rgba(12,8,5,0.6) 45%, rgba(12,8,5,0.4) 100%),
+      linear-gradient(135deg, rgba(42,24,16,0.5), rgba(12,8,5,0.4));
+  }
+  .bento-content { position: relative; z-index: 2; }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: sepia(0.45) saturate(1.15) brightness(0.32) contrast(1.05);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(12,8,5,0.7) 0%, rgba(12,8,5,0.9) 70%, rgba(12,8,5,0.97) 100%),
+      linear-gradient(0deg, rgba(12,8,5,0.95) 0%, rgba(12,8,5,0.5) 30%, rgba(12,8,5,0.8) 100%);
+  }
+
+  .page { display: none; animation: fade .8s ease both; }
+  .page.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .navlink { position: relative; }
+  .navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: #c9a55a; transform: scaleX(0); transform-origin: center; transition: transform .35s ease; }
+  .navlink:hover::after, .navlink[data-active="true"]::after { transform: scaleX(1); }
+
+  .marquee { display: flex; gap: 3rem; animation: scroll 38s linear infinite; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .btn-brass {
+    position: relative;
+    background: linear-gradient(180deg, #e7c982, #c9a55a 55%, #8a6e34);
+    color: #0c0805;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    font-size: 11px;
+    padding: 14px 28px;
+    border: 1px solid #8a6e34;
+    box-shadow: 0 10px 30px -10px rgba(201,165,90,.45), inset 0 1px 0 rgba(255,255,255,.4);
+    transition: transform .25s ease, box-shadow .25s ease;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn-brass:hover { transform: translateY(-1px); box-shadow: 0 18px 38px -10px rgba(201,165,90,.55), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-ghost {
+    background: transparent;
+    color: #f4ead5;
+    border: 1px solid #c9a55a55;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    font-size: 11px;
+    padding: 14px 28px;
+    transition: border-color .25s ease, background .25s ease;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: #c9a55a; background: rgba(201,165,90,.06); }
+
+  .divider {
+    display:flex; align-items:center; gap:1rem;
+    color:#c9a55a;
+  }
+  .divider::before, .divider::after {
+    content:""; flex:1; height:1px;
+    background: linear-gradient(90deg, transparent, #c9a55a55, transparent);
+  }
+
+  .eyebrow { font-family: 'Manrope', sans-serif; font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: #c9a55a; }
+
+  .field {
+    background: rgba(244,234,213,.04);
+    border: 1px solid #3a2a1c;
+    color: #f4ead5;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    padding: 14px 18px;
+    width: 100%;
+    outline: none;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .field:focus { border-color: #c9a55a; background: rgba(244,234,213,.07); }
+  .field::placeholder { color: #8a7a5e; font-style: italic; }
+
+  .dropcap::first-letter {
+    font-family: 'Cinzel', serif;
+    font-size: 4.2rem;
+    float: left;
+    line-height: .85;
+    padding: .3rem .6rem .1rem 0;
+    color: #c9a55a;
+  }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .stamp {
+    border: 2px solid #c9a55a;
+    color: #c9a55a;
+    font-family: 'Cinzel', serif;
+    letter-spacing: .25em;
+    padding: 10px 18px;
+    transform: rotate(-3deg);
+    display: inline-block;
+    background: rgba(12,8,5,.4);
+  }
+
+  .diamond { width: 6px; height: 6px; background: #c9a55a; transform: rotate(45deg); display: inline-block; }
+
+  .ed-img {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #2a1c10;
+    background: #16100a;
+  }
+  .ed-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.25) saturate(1.05) brightness(0.92) contrast(1.02);
+    transition: transform 1.4s ease, filter 1.4s ease;
+    display: block;
+  }
+  .ed-img:hover img { transform: scale(1.05); filter: sepia(0.15) saturate(1.1) brightness(1) contrast(1.05); }
+  .ed-img::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(12,8,5,0.55) 100%);
+    pointer-events: none;
+  }
+
+  /* Cigar gallery item label */
+  .gallery-label {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 18px 16px 14px;
+    z-index: 2;
+    background: linear-gradient(0deg, rgba(12,8,5,0.95) 0%, rgba(12,8,5,0.5) 70%, transparent 100%);
+  }
+  .gallery-label .name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #f4ead5;
+  }
+  .gallery-label .origin {
+    font-family: 'Manrope', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #c9a55a;
+    margin-top: 4px;
+  }
+
+  /* Strip image (parallax-style) */
+  .strip {
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  @media (max-width: 768px) {
+    .strip { background-attachment: scroll; }
+  }
+</style>
+</head>
+<body class="font-serif min-h-screen overflow-x-hidden relative">
+
+<!-- AGE GATE -->
+<div id="age-gate" class="fixed inset-0 z-[100] grid place-items-center bg-ink/95 backdrop-blur-lg">
+  <div class="relative max-w-lg mx-6 p-10 border border-brass/30 bg-tobacco/90 text-center grain">
+    <div class="ornament text-sm mb-4">❦ &nbsp; ✦ &nbsp; ❦</div>
+    <p class="eyebrow mb-3">Government Regulation Notice</p>
+    <h2 class="font-display text-3xl text-cream mb-4">A Registered Tobacconist</h2>
+    <p class="text-parch/80 leading-relaxed">By law, as of May 31st, 2008 — minors under 19 years of age are not permitted to enter unless accompanied by an individual over 19. By proceeding, you confirm you meet this requirement.</p>
+    <div class="hairline my-6"></div>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <button onclick="document.getElementById('age-gate').remove()" class="btn-brass">I am 19 or older</button>
+      <a href="https://www.google.com" class="btn-ghost">Take me back</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="relative z-40">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex items-center justify-between">
+    <a href="#home" data-route="home" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 grid place-items-center border border-brass/60 rounded-full">
+        <span class="font-display text-brass text-lg">L</span>
+      </div>
+      <div class="leading-tight">
+        <div class="font-display text-cream text-sm tracking-[0.3em]">LALY'S</div>
+        <div class="font-sans text-[10px] tracking-[0.4em] uppercase text-brass">Smoke Shop · Est. 1992</div>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-10 font-sans text-[12px] tracking-[0.3em] uppercase text-cream/80">
+      <a href="#home"      data-route="home"     class="navlink" data-active="true">Home</a>
+      <a href="#about"     data-route="about"    class="navlink">About</a>
+      <a href="#products"  data-route="products" class="navlink">Products</a>
+      <a href="#contact"   data-route="contact"  class="navlink">Contact</a>
+    </nav>
+
+    <a href="tel:9053889705" class="hidden md:inline-flex items-center gap-3 font-sans text-[11px] tracking-[0.3em] uppercase text-cream/90 hover:text-brass transition-colors">
+      <span class="diamond"></span> 905 · 388 · 9705
+    </a>
+
+    <button id="menu-btn" class="lg:hidden text-cream" aria-label="Open menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-brass/20 bg-tobacco/95 backdrop-blur">
+    <nav class="px-6 py-6 flex flex-col gap-5 font-sans text-sm tracking-[0.3em] uppercase">
+      <a href="#home"     data-route="home"     class="navlink">Home</a>
+      <a href="#about"    data-route="about"    class="navlink">About</a>
+      <a href="#products" data-route="products" class="navlink">Products</a>
+      <a href="#contact"  data-route="contact"  class="navlink">Contact</a>
+    </nav>
+  </div>
+
+  <div class="hairline mx-6 lg:mx-10"></div>
+</header>
+
+<!-- ====================================================== -->
+<!-- HOME PAGE                                                -->
+<!-- ====================================================== -->
+<main id="page-home" class="page active">
+
+  <!-- HERO with store wall as background -->
+  <section class="relative overflow-hidden min-h-[92vh] grain">
+    <div class="hero-bg" style="background-image:url('images/Stills-0028-web.jpg');"></div>
+    <div class="hero-overlay"></div>
+    <span class="smoke a"></span>
+    <span class="smoke b"></span>
+
+    <div class="hidden md:block absolute top-12 left-12 text-brass/60 text-sm tracking-[0.5em]">❖</div>
+    <div class="hidden md:block absolute top-12 right-12 text-brass/60 text-sm tracking-[0.5em]">❖</div>
+    <div class="hidden md:block absolute bottom-12 left-12 text-brass/60 text-sm tracking-[0.5em]">❖</div>
+    <div class="hidden md:block absolute bottom-12 right-12 text-brass/60 text-sm tracking-[0.5em]">❖</div>
+
+    <div class="relative max-w-6xl mx-auto px-6 lg:px-10 pt-24 pb-32 text-center">
+      <div class="reveal" data-delay="0">
+        <p class="eyebrow mb-4">Hamilton, Ontario · Upper Gage & Fennell</p>
+        <div class="ornament text-xs mb-10">✦ &nbsp; ❦ &nbsp; ✦ &nbsp; ❦ &nbsp; ✦</div>
+      </div>
+
+      <h1 class="reveal" data-delay="200">
+        <span class="block font-display text-cream text-[12vw] md:text-[7vw] lg:text-[6.5rem] leading-[0.95] tracking-[0.04em]" style="text-shadow: 0 4px 30px rgba(0,0,0,0.7);">
+          The House of
+        </span>
+        <span class="relative block font-serif italic text-[14vw] md:text-[8vw] lg:text-[7.5rem] leading-[1.2] mt-4 h-[1.6em] overflow-visible">
+          <span class="cycle-word active">Fine Tobacco</span>
+          <span class="cycle-word">Old Cigars</span>
+          <span class="cycle-word">Brass &amp; Flame</span>
+          <span class="cycle-word">Quiet Pleasures</span>
+        </span>
+      </h1>
+
+      <p class="reveal mt-10 max-w-2xl mx-auto text-parch text-lg md:text-xl leading-relaxed" data-delay="400" style="text-shadow: 0 2px 14px rgba(0,0,0,0.6);">
+        Since 1992, a family-owned tobacconist tending to cigars, pipes, humidors, hookahs and a curated arsenal of Zippo lighters — in the plaza at Upper Gage &amp; Fennell.
+      </p>
+
+      <div class="reveal mt-10 flex flex-wrap justify-center gap-4" data-delay="600">
+        <a href="#products" data-route="products" class="btn-brass">Browse the Cabinet</a>
+        <a href="#about" data-route="about" class="btn-ghost">Our Story</a>
+      </div>
+
+      <div class="reveal mt-16 flex justify-center" data-delay="800">
+        <div class="seal">
+          <div class="text-center">
+            <div class="font-display text-brass text-[10px] tracking-[0.3em]">EST.</div>
+            <div class="font-display text-brass text-2xl leading-none">1992</div>
+            <div class="font-sans text-[8px] tracking-[0.3em] text-brass/80 mt-1">HAMILTON</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="relative border-y border-brass/20 bg-tobacco/40 overflow-hidden">
+    <div class="marquee py-5 font-display text-brass/70 text-sm tracking-[0.5em] whitespace-nowrap">
+      <div class="flex items-center gap-12 shrink-0">
+        <span>CIGARS</span><span>❖</span>
+        <span>CIGARETTES</span><span>❖</span>
+        <span>ELECTRONIC CIGARETTES</span><span>❖</span>
+        <span>HUMIDORS</span><span>❖</span>
+        <span>CUTTERS</span><span>❖</span>
+        <span>PIPE &amp; PIPE TOBACCO</span><span>❖</span>
+        <span>ZIPPO &amp; CIGAR LIGHTERS</span><span>❖</span>
+        <span>HARLEY DAVIDSON</span><span>❖</span>
+        <span>HOOKAH &amp; SHISHA</span><span>❖</span>
+        <span>CUBAN COFFEE</span><span>❖</span>
+        <span>ACCESSORIES</span><span>❖</span>
+      </div>
+      <div class="flex items-center gap-12 shrink-0" aria-hidden="true">
+        <span>CIGARS</span><span>❖</span>
+        <span>CIGARETTES</span><span>❖</span>
+        <span>ELECTRONIC CIGARETTES</span><span>❖</span>
+        <span>HUMIDORS</span><span>❖</span>
+        <span>CUTTERS</span><span>❖</span>
+        <span>PIPE &amp; PIPE TOBACCO</span><span>❖</span>
+        <span>ZIPPO &amp; CIGAR LIGHTERS</span><span>❖</span>
+        <span>HARLEY DAVIDSON</span><span>❖</span>
+        <span>HOOKAH &amp; SHISHA</span><span>❖</span>
+        <span>CUBAN COFFEE</span><span>❖</span>
+        <span>ACCESSORIES</span><span>❖</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED BENTO -->
+  <section class="relative py-28 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="eyebrow mb-4">The Cabinet</p>
+      <h2 class="font-display text-cream text-4xl md:text-5xl leading-[1.05] mb-6">A One-Stop Shop, Curated <span class="italic font-serif text-brass">with care</span>.</h2>
+      <p class="text-parch/85 text-lg leading-relaxed">As a registered tobacconist, our cigars and tobacco are openly displayed — examine, consider, choose. We've kept it that way since renovating in 2002.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-6 gap-4">
+      <!-- Big card: Cigars -->
+      <article class="bento p-8 lg:col-span-3 lg:row-span-2 min-h-[32rem] flex flex-col justify-between">
+        <div class="bento-img" style="background-image:url('images/cohiba.jpg');"></div>
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <h3 class="title">A library of cigars,<br/>kept in Spanish cedar.</h3>
+        </div>
+        <div class="bento-content">
+          <p class="desc max-w-md">In-store humidors crafted from Spanish cedar conserve freshness and flavor. Hand-rolled selections from Cuba, the Dominican Republic, Nicaragua and Honduras.</p>
+          <div class="mt-6 stamp text-[10px]">HABANA · 1492</div>
+        </div>
+      </article>
+
+      <!-- Zippo -->
+      <article class="bento p-8 lg:col-span-3 min-h-[14rem] flex flex-col justify-between">
+        <div class="bento-img" style="background-image:url('images/Stills-0033-web.jpg');"></div>
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <h3 class="title">Over 200 unique Zippo lighters.</h3>
+        </div>
+        <p class="desc mt-4 bento-content max-w-md">A collection ranging from classic chrome to Harley Davidson editions, car collectibles and rare engravings.</p>
+      </article>
+
+      <!-- Pipes -->
+      <article class="bento p-8 lg:col-span-3 min-h-[14rem] flex flex-col justify-between">
+        <div class="bento-img" style="background-image:url('images/IMG_0755.jpg');"></div>
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <h3 class="title">Pipes, papers &amp; pleasures.</h3>
+        </div>
+        <p class="desc mt-4 bento-content max-w-md">Over 50 types of rolling papers, blunt wraps, pipe tobacco and a large collection of glass and metal pipes.</p>
+      </article>
+
+      <!-- Hookah -->
+      <article class="bento p-8 lg:col-span-2 min-h-[14rem] flex flex-col justify-between">
+        <div class="bento-img" style="background-image:url('images/hooka1.jpg');"></div>
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <h3 class="title">Hookah &amp; shisha.</h3>
+        </div>
+        <p class="desc mt-4 bento-content">A wide range of shisha tobacco and hookah accessories for the evening's slow ceremony.</p>
+      </article>
+
+      <!-- E-cigs -->
+      <article class="bento p-8 lg:col-span-2 min-h-[14rem] flex flex-col justify-between">
+        <div class="bento-img" style="background-image:url('images/ego900ce5kit.jpg');"></div>
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <h3 class="title">Electronic cigarettes.</h3>
+        </div>
+        <p class="desc mt-4 bento-content">Modern devices, pods, e-liquids and accessories — for those preferring the contemporary path.</p>
+      </article>
+
+      <!-- Coffee -->
+      <article class="bento p-8 lg:col-span-2 min-h-[14rem] flex flex-col justify-between">
+        <div class="bento-img" style="background-image:url('images/coffee.jpg');"></div>
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <h3 class="title">Cuban coffee &amp; sundries.</h3>
+        </div>
+        <p class="desc mt-4 bento-content">Lottery tickets, Kiwanis Bingo, Nevada break-opens, bus tickets and a proper cup of Cuban coffee.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PARALLAX STRIP using store interior -->
+  <section class="strip relative min-h-[60vh] grain" style="background-image:url('images/Stills-0028-web.jpg');">
+    <div class="absolute inset-0" style="background:
+      linear-gradient(0deg, rgba(12,8,5,0.95) 0%, rgba(12,8,5,0.55) 50%, rgba(12,8,5,0.85) 100%),
+      radial-gradient(ellipse at center, rgba(12,8,5,0.35), rgba(12,8,5,0.85) 80%);"></div>
+    <div class="relative max-w-4xl mx-auto px-6 lg:px-10 py-28 text-center">
+      <div class="reveal">
+        <div class="ornament text-xs mb-6">✦ ❦ ✦ ❦ ✦</div>
+        <p class="eyebrow mb-6">A Tobacconist's Promise</p>
+        <h2 class="font-display text-cream text-3xl md:text-5xl leading-[1.1]" style="text-shadow:0 4px 24px rgba(0,0,0,0.6);">
+          "Examine the cigar before it is yours.<br/>
+          <span class="italic font-serif text-brass">Turn it, smell it, weigh it.</span>"
+        </h2>
+        <p class="mt-8 font-sans text-xs tracking-[0.4em] uppercase text-parch/70">— The way of the registered tobacconist</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CIGAR HOUSES on home -->
+  <section class="relative py-28 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="reveal text-center max-w-2xl mx-auto mb-16">
+      <p class="eyebrow mb-4">Featured Cigar Houses</p>
+      <h2 class="font-display text-cream text-3xl md:text-4xl leading-[1.1]">Names you'll find<br/><span class="italic font-serif text-brass">on the shelf</span>.</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <a href="#products" data-route="products" class="ed-img aspect-[3/4] reveal">
+        <img src="images/cohiba.jpg" alt="Cohiba Espléndidos" />
+        <div class="gallery-label"><div class="name">COHIBA</div><div class="origin">Habana · Cuba</div></div>
+      </a>
+      <a href="#products" data-route="products" class="ed-img aspect-[3/4] reveal">
+        <img src="images/romeoyjuliet.jpg" alt="Romeo y Julieta" />
+        <div class="gallery-label"><div class="name">ROMEO Y JULIETA</div><div class="origin">Habana · Cuba</div></div>
+      </a>
+      <a href="#products" data-route="products" class="ed-img aspect-[3/4] reveal">
+        <img src="images/montecristo.jpg" alt="Montecristo" />
+        <div class="gallery-label"><div class="name">MONTECRISTO</div><div class="origin">Cabinet Selection</div></div>
+      </a>
+      <a href="#products" data-route="products" class="ed-img aspect-[3/4] reveal">
+        <img src="images/hoyocoronations.jpg" alt="Hoyo de Monterrey" />
+        <div class="gallery-label"><div class="name">HOYO DE MONTERREY</div><div class="origin">Habana · Cuba</div></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- STORE HOURS -->
+  <section class="relative py-24 border-t border-brass/15 bg-tobacco/30 grain">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-3 gap-12 items-start">
+        <div class="reveal">
+          <p class="eyebrow mb-4">Calling Card</p>
+          <h2 class="font-display text-cream text-3xl md:text-4xl leading-[1.1]">When the<br/>door is open.</h2>
+          <div class="hairline w-32 mt-6"></div>
+        </div>
+
+        <div class="reveal lg:col-span-2 font-serif text-lg">
+          <div class="grid sm:grid-cols-2 gap-x-12 gap-y-4">
+            <div class="flex justify-between border-b border-brass/15 pb-3"><span class="text-parch/90">Monday — Thursday</span><span class="text-brass">8:00 — 20:00</span></div>
+            <div class="flex justify-between border-b border-brass/15 pb-3"><span class="text-parch/90">Friday</span><span class="text-brass">8:00 — 21:00</span></div>
+            <div class="flex justify-between border-b border-brass/15 pb-3"><span class="text-parch/90">Saturday</span><span class="text-brass">8:00 — 20:00</span></div>
+            <div class="flex justify-between border-b border-brass/15 pb-3"><span class="text-parch/90">Sunday</span><span class="text-brass">9:00 — 18:00</span></div>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center gap-6">
+            <div class="stamp text-xs">REGISTERED TOBACCONIST</div>
+            <a href="tel:9053889705" class="font-display text-2xl text-cream hover:text-brass transition-colors">905 · 388 · 9705</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====================================================== -->
+<!-- ABOUT PAGE                                               -->
+<!-- ====================================================== -->
+<main id="page-about" class="page">
+  <section class="relative py-24 grain overflow-hidden">
+    <span class="smoke a" style="opacity:.25"></span>
+    <span class="smoke b" style="opacity:.2"></span>
+
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="reveal text-center">
+        <p class="eyebrow mb-4">Our Story</p>
+        <h1 class="font-display text-cream text-5xl md:text-7xl leading-[1.02]">Three decades of<br/><span class="italic font-serif brass-text">quiet craftsmanship</span>.</h1>
+        <div class="divider mt-10 text-xs tracking-[0.5em]">❦</div>
+      </div>
+
+      <!-- Editorial layout -->
+      <div class="grid lg:grid-cols-12 gap-12 mt-20">
+        <div class="reveal lg:col-span-7">
+          <!-- Editorial image -->
+          <div class="ed-img mb-10 aspect-[4/3]">
+            <img src="images/Stills-0011-web.jpg" alt="Inside Laly's Smoke Shop — cigar humidor display and the Zippo wall" />
+          </div>
+
+          <p class="dropcap text-lg md:text-xl leading-[1.9] text-parch/90">
+            Established in 1992, Laly's Smoke Shop has been family-owned and family-operated for more than thirty years. From a modest storefront in the plaza at Upper Gage &amp; Fennell, we built a reputation on what we believed mattered most — genuine service, fair pricing and a tobacconist who actually knows the leaf.
+          </p>
+
+          <p class="mt-8 text-lg leading-[1.9] text-parch/85">
+            When we renovated in 2002, the ambition was simple: become a one-stop shop for every smoker's need, without sacrificing the small details that define a true tobacconist. Today we stock in-store humidors made especially from Spanish cedar — wood chosen for its remarkable ability to conserve the cigar's freshness and preserve its flavor over time.
+          </p>
+
+          <!-- Inline second image -->
+          <div class="ed-img my-10 aspect-[16/9]">
+            <img src="images/Stills-0017-web.jpg" alt="Laly's Smoke Shop interior — magazines, cigarettes and accessories" />
+          </div>
+
+          <p class="text-lg leading-[1.9] text-parch/85">
+            As a <em class="text-brass not-italic font-medium">registered tobacconist</em>, our cigars and tobacco products are openly displayed. You see the cigar before you take it home — turn it, smell it, weigh it in your hand. That tactile knowledge is part of the ceremony, and we wouldn't have it any other way.
+          </p>
+
+          <p class="mt-8 text-lg leading-[1.9] text-parch/85">
+            Beyond the humidor we keep a wider counter — a small museum of Americana with over 200 Zippo lighters in rotation, Harley Davidson and car collectibles, hookahs, hand-blown pipes, Cuban coffee and a curated wall of rolling papers fifty-deep. We also carry lottery tickets, Kiwanis Bingo, Nevada/Break-Open and bus tickets — the practical alongside the indulgent.
+          </p>
+
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#products" data-route="products" class="btn-brass">See What We Carry</a>
+            <a href="#contact" data-route="contact" class="btn-ghost">Visit the Shop</a>
+          </div>
+        </div>
+
+        <!-- Side rail -->
+        <aside class="reveal lg:col-span-5 space-y-6 lg:sticky lg:top-10 self-start">
+          <div class="ed-img aspect-[4/5]">
+            <img src="images/Stills-0028-web.jpg" alt="The Laly's Smoke Shop cigar wall" />
+          </div>
+
+          <div class="bento p-8">
+            <p class="eyebrow mb-2">Anno</p>
+            <div class="font-display brass-text text-7xl leading-none">1992</div>
+            <p class="desc mt-4">The year our doors first opened in the plaza at Upper Gage &amp; Fennell.</p>
+          </div>
+
+          <div class="bento p-8">
+            <p class="eyebrow mb-2">Renovation</p>
+            <div class="font-display brass-text text-7xl leading-none">2002</div>
+            <p class="desc mt-4">Expanded to a one-stop tobacconist — with Spanish cedar humidors built into the room.</p>
+          </div>
+
+          <div class="bento p-8">
+            <p class="eyebrow mb-2">Inventory</p>
+            <div class="font-display brass-text text-7xl leading-none">200+</div>
+            <p class="desc mt-4">Unique Zippo lighters in active rotation — alongside Harley Davidson &amp; car collectibles.</p>
+          </div>
+
+          <!-- Bonus image -->
+          <div class="ed-img aspect-[4/3]">
+            <img src="images/Stills-0033-web.jpg" alt="Humidors and the Zippo case" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="relative py-28 border-t border-brass/15">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="reveal text-center max-w-2xl mx-auto mb-16">
+        <p class="eyebrow mb-4">Principles of the House</p>
+        <h2 class="font-display text-cream text-3xl md:text-4xl leading-[1.1]">A few things we'll never<br/><span class="italic font-serif text-brass">cut corners on</span>.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="bento p-10">
+          <div class="ornament text-2xl mb-6">I.</div>
+          <h3 class="font-display text-cream text-xl tracking-[0.15em] mb-4">FAMILY OWNED</h3>
+          <p class="desc">A small, family-run operation where you'll see the same faces year after year. We answer the phone ourselves.</p>
+        </article>
+
+        <article class="bento p-10">
+          <div class="ornament text-2xl mb-6">II.</div>
+          <h3 class="font-display text-cream text-xl tracking-[0.15em] mb-4">SPANISH CEDAR</h3>
+          <p class="desc">Our in-store humidors are made especially from Spanish cedar to keep cigars fresh and flavor intact.</p>
+        </article>
+
+        <article class="bento p-10">
+          <div class="ornament text-2xl mb-6">III.</div>
+          <h3 class="font-display text-cream text-xl tracking-[0.15em] mb-4">EXCEPTIONAL PRICING</h3>
+          <p class="desc">Great selection deserves great value. We've kept pricing competitive since the day we opened.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====================================================== -->
+<!-- PRODUCTS PAGE                                            -->
+<!-- ====================================================== -->
+<main id="page-products" class="page">
+  <section class="relative py-20 grain overflow-hidden">
+    <span class="smoke b" style="opacity:.18"></span>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="reveal text-center max-w-3xl mx-auto">
+        <p class="eyebrow mb-4">The Catalogue</p>
+        <h1 class="font-display text-cream text-5xl md:text-7xl leading-[1.02]">Please select<br/><span class="italic font-serif brass-text">a category</span>.</h1>
+        <div class="divider mt-10 text-xs tracking-[0.5em]">❖</div>
+        <p class="mt-8 text-lg text-parch/85 leading-relaxed">A wide range of smoking products and accessories — examined before they reach your hand, displayed in the open as a tobacconist's tradition demands.</p>
+      </div>
+
+      <!-- Product Bento Grid -->
+      <div class="mt-20 grid grid-cols-1 md:grid-cols-6 gap-4">
+        <!-- Cigars - large -->
+        <a href="#" class="bento p-8 md:col-span-4 min-h-[22rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/DEAL-MOTHERLOAD.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content flex items-start justify-between">
+            <div>
+              <p class="eyebrow">N° 01</p>
+              <h3 class="title mt-3">Cigars</h3>
+            </div>
+            <div class="font-display text-brass/50 text-3xl">I</div>
+          </div>
+          <div class="bento-content mt-6 flex items-end justify-between">
+            <p class="desc max-w-md">From Cuba to Nicaragua — hand-rolled and kept under Spanish cedar. Openly displayed for inspection.</p>
+            <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-brass shrink-0 ml-4">View Selection →</span>
+          </div>
+        </a>
+
+        <!-- Cigarettes & Tobacco -->
+        <a href="#" class="bento p-8 md:col-span-2 min-h-[22rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/meharis.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <p class="eyebrow">N° 02</p>
+            <h3 class="title mt-3">Cigarettes<br/>&amp; Tobacco</h3>
+          </div>
+          <span class="bento-content font-sans text-[10px] tracking-[0.3em] uppercase text-brass">View →</span>
+        </a>
+
+        <!-- Pipes & Tobacco -->
+        <a href="#" class="bento p-8 md:col-span-2 min-h-[18rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/IMG_0755.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <p class="eyebrow">N° 03</p>
+            <h3 class="title mt-3">Pipes,<br/>Tobacco<br/>&amp; Others</h3>
+          </div>
+          <span class="bento-content font-sans text-[10px] tracking-[0.3em] uppercase text-brass">View →</span>
+        </a>
+
+        <!-- Lighters - large -->
+        <a href="#" class="bento p-8 md:col-span-4 min-h-[18rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/Stills-0033-web.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content flex items-start justify-between">
+            <div>
+              <p class="eyebrow">N° 04</p>
+              <h3 class="title mt-3">Zippo &amp; Cigar Lighters</h3>
+            </div>
+            <div class="font-display text-brass/50 text-3xl">IV</div>
+          </div>
+          <div class="bento-content mt-6 flex items-end justify-between">
+            <p class="desc max-w-md">Over 200 unique Zippos in active rotation — including Harley Davidson editions.</p>
+            <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-brass shrink-0 ml-4">View Selection →</span>
+          </div>
+        </a>
+
+        <!-- Humidors -->
+        <a href="#" class="bento p-8 md:col-span-3 min-h-[18rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/279.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <p class="eyebrow">N° 05</p>
+            <h3 class="title mt-3">Humidors</h3>
+          </div>
+          <div class="bento-content mt-6 flex items-end justify-between">
+            <p class="desc max-w-md">Spanish cedar humidors built to preserve a cigar's freshness and aroma.</p>
+            <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-brass shrink-0 ml-4">View →</span>
+          </div>
+        </a>
+
+        <!-- Hookah -->
+        <a href="#" class="bento p-8 md:col-span-3 min-h-[18rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/hooka1.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <p class="eyebrow">N° 06</p>
+            <h3 class="title mt-3">Hookah &amp; Shisha Tobacco</h3>
+          </div>
+          <div class="bento-content mt-6 flex items-end justify-between">
+            <p class="desc max-w-md">A complete range of hookahs, shisha tobacco, hoses, coals and accessories.</p>
+            <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-brass shrink-0 ml-4">View →</span>
+          </div>
+        </a>
+
+        <!-- E-cigs -->
+        <a href="#" class="bento p-8 md:col-span-2 min-h-[16rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/ecigs3.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <p class="eyebrow">N° 07</p>
+            <h3 class="title mt-3">Electronic<br/>Cigarettes</h3>
+          </div>
+          <span class="bento-content font-sans text-[10px] tracking-[0.3em] uppercase text-brass">View →</span>
+        </a>
+
+        <!-- Accessories -->
+        <a href="#" class="bento p-8 md:col-span-2 min-h-[16rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/alecbradly2.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <p class="eyebrow">N° 08</p>
+            <h3 class="title mt-3">Accessories</h3>
+          </div>
+          <span class="bento-content font-sans text-[10px] tracking-[0.3em] uppercase text-brass">View →</span>
+        </a>
+
+        <!-- Cutters -->
+        <a href="#" class="bento p-8 md:col-span-2 min-h-[16rem] flex flex-col justify-between reveal">
+          <div class="bento-img" style="background-image:url('images/alec-bradley-maxx-fix-box-500x500.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <p class="eyebrow">N° 09</p>
+            <h3 class="title mt-3">Cutters</h3>
+          </div>
+          <span class="bento-content font-sans text-[10px] tracking-[0.3em] uppercase text-brass">View →</span>
+        </a>
+
+        <!-- Harley Davidson - wide -->
+        <a href="#" class="bento p-8 md:col-span-6 min-h-[18rem] flex flex-col md:flex-row md:items-center md:justify-between gap-6 reveal">
+          <div class="bento-img" style="background-image:url('images/Stills-0011-web.jpg');"></div>
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <p class="eyebrow">N° 10</p>
+            <h3 class="title mt-3">Harley Davidson, Cars &amp; Collectibles</h3>
+            <p class="desc mt-4 max-w-2xl">Beyond tobacco — a small museum of Americana. Branded Zippos, scale models, signage and oddities for the collector.</p>
+          </div>
+          <span class="bento-content btn-ghost shrink-0">Explore →</span>
+        </a>
+      </div>
+
+      <!-- Featured Cigar Houses gallery -->
+      <div class="mt-32 reveal">
+        <div class="text-center mb-12">
+          <p class="eyebrow mb-4">The Humidor</p>
+          <h2 class="font-display text-cream text-3xl md:text-4xl leading-[1.1]">A selection of <span class="italic font-serif text-brass">cigar houses</span>.</h2>
+          <p class="mt-4 text-parch/80 text-lg max-w-2xl mx-auto">From Habana cabinet selections to small-batch Nicaraguan toros — a sampling of what rests behind glass.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/cohiba.jpg" alt="Cohiba Espléndidos" />
+            <div class="gallery-label"><div class="name">COHIBA</div><div class="origin">Habana · Cuba</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/montecristo.jpg" alt="Montecristo Cabinet" />
+            <div class="gallery-label"><div class="name">MONTECRISTO</div><div class="origin">Cabinet Selection</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/romeoyjuliet.jpg" alt="Romeo y Julieta" />
+            <div class="gallery-label"><div class="name">ROMEO Y JULIETA</div><div class="origin">Habana · Cuba</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/upmann.jpg" alt="H. Upmann" />
+            <div class="gallery-label"><div class="name">H. UPMANN</div><div class="origin">Habana · Cuba</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/hoyocoronations.jpg" alt="Hoyo de Monterrey" />
+            <div class="gallery-label"><div class="name">HOYO DE MONTERREY</div><div class="origin">Habana · Cuba</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/guantanamera.jpg" alt="Guantanamera" />
+            <div class="gallery-label"><div class="name">GUANTANAMERA</div><div class="origin">Habana · Cuba</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/quintero.jpg" alt="Quintero y Hermano" />
+            <div class="gallery-label"><div class="name">QUINTERO Y HNO.</div><div class="origin">Cienfuegos · Cuba</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/278.jpg" alt="Bolivar Habana" />
+            <div class="gallery-label"><div class="name">BOLIVAR</div><div class="origin">Habana · Cuba</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/large_ab-spirit-of-cuba-nat-robusto-box-prod-shot.jpg" alt="Alec Bradley Spirit of Cuba" />
+            <div class="gallery-label"><div class="name">SPIRIT OF CUBA</div><div class="origin">Alec Bradley</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/DominionBlackLotus.jpg" alt="Dominion Black Lotus" />
+            <div class="gallery-label"><div class="name">BLACK LOTUS</div><div class="origin">Dominion</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/Hugo_cassar_nicaraguan_toro_tubo_bundle.jpg" alt="Hugo Cassar Nicaraguan Toro" />
+            <div class="gallery-label"><div class="name">HUGO CASSAR</div><div class="origin">Nicaragua · Toro Tubo</div></div>
+          </div>
+          <div class="ed-img aspect-[3/4]">
+            <img src="images/Factory_throwouts_No99_Natural_bundle.jpg" alt="Factory Throwouts No. 99" />
+            <div class="gallery-label"><div class="name">FACTORY THROWOUTS</div><div class="origin">No. 99 · Natural</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional offerings -->
+      <div class="mt-24 reveal">
+        <div class="divider text-xs tracking-[0.5em] mb-10">❦</div>
+        <h2 class="font-display text-cream text-2xl md:text-3xl text-center mb-12">Also at the Counter</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-x-6 gap-y-8 text-center font-serif">
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Cigar Cases</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Flasks</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Tobacco Tins</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">50+ Rolling Papers</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Blunt Wraps</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Cigarette Cases</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Cuban Coffee</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Lottery Tickets</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Kiwanis Bingo</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Nevada / Break-Open</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Bus Tickets</p></div>
+          <div><div class="ornament text-xl mb-2">❖</div><p class="text-parch">Glass &amp; Metal Pipes</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====================================================== -->
+<!-- CONTACT PAGE                                             -->
+<!-- ====================================================== -->
+<main id="page-contact" class="page">
+  <section class="relative py-24 grain overflow-hidden">
+    <span class="smoke a" style="opacity:.2"></span>
+    <span class="smoke c" style="opacity:.18"></span>
+
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+
+        <!-- LEFT: Visit -->
+        <div class="reveal">
+          <p class="eyebrow mb-4">Stop In</p>
+          <h1 class="font-display text-cream text-5xl md:text-6xl leading-[1.02]">Come for the cigars,<br/><span class="italic font-serif brass-text">stay for the talk</span>.</h1>
+          <p class="mt-6 text-lg text-parch/85 leading-relaxed">We're in the plaza at Upper Gage &amp; Fennell — easy to find, easier to linger in. Phone ahead or simply walk in. We look forward to it.</p>
+
+          <!-- Storefront image -->
+          <div class="ed-img mt-10 aspect-[4/3]">
+            <img src="images/Stills-0028-web.jpg" alt="Inside Laly's Smoke Shop — the cigar wall" />
+          </div>
+
+          <div class="hairline my-10"></div>
+
+          <div class="space-y-6 font-serif">
+            <div>
+              <p class="eyebrow mb-2">Address</p>
+              <p class="text-xl text-cream">In the plaza of Upper Gage &amp; Fennell<br/>Hamilton, Ontario</p>
+            </div>
+
+            <div>
+              <p class="eyebrow mb-2">Telephone</p>
+              <a href="tel:9053889705" class="font-display text-2xl text-brass hover:text-cream transition-colors">905 · 388 · 9705</a>
+            </div>
+
+            <div>
+              <p class="eyebrow mb-3">Hours of Operation</p>
+              <ul class="space-y-2 text-lg">
+                <li class="flex justify-between"><span class="text-parch/90">Monday — Thursday</span><span class="text-cream">8:00 — 20:00</span></li>
+                <li class="flex justify-between"><span class="text-parch/90">Friday</span><span class="text-cream">8:00 — 21:00</span></li>
+                <li class="flex justify-between"><span class="text-parch/90">Saturday</span><span class="text-cream">8:00 — 20:00</span></li>
+                <li class="flex justify-between"><span class="text-parch/90">Sunday</span><span class="text-cream">9:00 — 18:00</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Second image lower -->
+          <div class="ed-img mt-10 aspect-[16/9]">
+            <img src="images/Stills-0017-web.jpg" alt="Inside the shop — aisles of cigarettes, magazines and sundries" />
+          </div>
+
+          <div class="mt-10 stamp text-xs">REGISTERED TOBACCONIST · EST. 1992</div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="reveal lg:sticky lg:top-10 self-start">
+          <form class="bento p-10 lg:p-12 grain">
+            <div class="ornament text-xs mb-4">✦ ❦ ✦</div>
+            <h2 class="font-display text-cream text-3xl mb-2">Send Word.</h2>
+            <p class="text-parch/80 mb-10">Ask about a particular cigar, a Zippo we may stock, or anything else.</p>
+
+            <div class="space-y-6">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="eyebrow block mb-2">First Name</label>
+                  <input class="field" type="text" placeholder="Hector" />
+                </div>
+                <div>
+                  <label class="eyebrow block mb-2">Last Name</label>
+                  <input class="field" type="text" placeholder="Marlowe" />
+                </div>
+              </div>
+
+              <div>
+                <label class="eyebrow block mb-2">Email</label>
+                <input class="field" type="email" placeholder="you@elsewhere.com" />
+              </div>
+
+              <div>
+                <label class="eyebrow block mb-2">Subject</label>
+                <input class="field" type="text" placeholder="A Cuban Cohiba, perhaps?" />
+              </div>
+
+              <div>
+                <label class="eyebrow block mb-2">Message</label>
+                <textarea class="field" rows="5" placeholder="Tell us what you're looking for..."></textarea>
+              </div>
+
+              <button type="button" class="btn-brass w-full">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====================================================== -->
+<!-- FOOTER                                                   -->
+<!-- ====================================================== -->
+<footer class="relative border-t border-brass/20 bg-tobacco/50 grain">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 justify-between">
+
+      <div class="lg:max-w-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 grid place-items-center border border-brass/60 rounded-full">
+            <span class="font-display text-brass text-xl">L</span>
+          </div>
+          <div>
+            <div class="font-display text-cream text-lg tracking-[0.3em]">LALY'S</div>
+            <div class="font-sans text-[10px] tracking-[0.4em] uppercase text-brass">Smoke Shop</div>
+          </div>
+        </div>
+        <p class="mt-6 text-parch/75 leading-relaxed">A family-owned tobacconist in Hamilton, Ontario — serving the corner of Upper Gage &amp; Fennell since 1992.</p>
+
+        <div class="hairline my-6"></div>
+        <p class="eyebrow mb-2">Reach the Counter</p>
+        <a href="tel:9053889705" class="font-display text-xl text-brass hover:text-cream transition-colors">905 · 388 · 9705</a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-10 lg:gap-16">
+        <div>
+          <h3 class="eyebrow mb-5">Browse</h3>
+          <ul class="space-y-3 font-serif text-lg text-parch/85">
+            <li><a href="#home"     data-route="home"     class="hover:text-brass transition-colors">Home</a></li>
+            <li><a href="#about"    data-route="about"    class="hover:text-brass transition-colors">About Us</a></li>
+            <li><a href="#products" data-route="products" class="hover:text-brass transition-colors">Products</a></li>
+            <li><a href="#contact"  data-route="contact"  class="hover:text-brass transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="eyebrow mb-5">Categories</h3>
+          <ul class="space-y-3 font-serif text-lg text-parch/85">
+            <li><a href="#products" data-route="products" class="hover:text-brass transition-colors">Cigars</a></li>
+            <li><a href="#products" data-route="products" class="hover:text-brass transition-colors">Pipes &amp; Tobacco</a></li>
+            <li><a href="#products" data-route="products" class="hover:text-brass transition-colors">Zippo Lighters</a></li>
+            <li><a href="#products" data-route="products" class="hover:text-brass transition-colors">Humidors</a></li>
+            <li><a href="#products" data-route="products" class="hover:text-brass transition-colors">Hookah &amp; Shisha</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="eyebrow mb-5">Visit</h3>
+          <ul class="space-y-3 font-serif text-lg text-parch/85">
+            <li>Upper Gage &amp; Fennell</li>
+            <li>Hamilton, Ontario</li>
+            <li class="pt-2 text-sm text-muted">Mon–Thu · 8am–8pm</li>
+            <li class="text-sm text-muted">Fri · 8am–9pm</li>
+            <li class="text-sm text-muted">Sat · 8am–8pm</li>
+            <li class="text-sm text-muted">Sun · 9am–6pm</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="hairline my-12"></div>
+
+    <!-- Government warning -->
+    <div class="bento p-6 md:p-8 mb-10 border-brass/30">
+      <div class="flex flex-col md:flex-row gap-4 items-start">
+        <div class="stamp text-[10px] shrink-0">NOTICE</div>
+        <div>
+          <p class="eyebrow mb-2">Government Regulation Warning</p>
+          <p class="text-parch/85 leading-relaxed">This establishment is a registered <strong class="text-cream">TOBACCONIST</strong>. By law, as of May 31st, 2008 — minors under 19 years of age are not permitted to enter unless accompanied by an individual over 19 years of age. Thank you for your cooperation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-sans tracking-[0.2em] uppercase text-muted">
+      <p>© 1992 — <span id="year"></span> &nbsp;·&nbsp; Laly's Smoke Shop &nbsp;·&nbsp; Hamilton, Ontario</p>
+      <p>Crafted with care · Est. MCMXCII</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+  // Page routing
+  const routes = ['home','about','products','contact'];
+  function navigate(route) {
+    if (!routes.includes(route)) route = 'home';
+    routes.forEach(r => {
+      const page = document.getElementById('page-' + r);
+      if (page) page.classList.toggle('active', r === route);
+    });
+    document.querySelectorAll('[data-route]').forEach(el => {
+      el.setAttribute('data-active', el.getAttribute('data-route') === route ? 'true' : 'false');
+    });
+    history.replaceState(null, '', '#' + route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    mobileMenu.classList.add('hidden');
+    requestAnimationFrame(runReveal);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-route]');
+    if (!a) return;
+    e.preventDefault();
+    navigate(a.getAttribute('data-route'));
+  });
+
+  const initial = (location.hash || '#home').replace('#','');
+  navigate(initial);
+
+  // Hero cycling word
+  const words = document.querySelectorAll('.cycle-word');
+  let wIdx = 0;
+  setInterval(() => {
+    if (!words.length) return;
+    words[wIdx].classList.remove('active');
+    wIdx = (wIdx + 1) % words.length;
+    words[wIdx].classList.add('active');
+  }, 2600);
+
+  // Reveal on scroll
+  function runReveal() {
+    const els = document.querySelectorAll('.page.active .reveal');
+    els.forEach((el, i) => {
+      const delay = parseInt(el.dataset.delay || 0, 10) || i * 100;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 60) {
+        setTimeout(() => el.classList.add('in'), delay);
+      }
+    });
+  }
+  window.addEventListener('scroll', runReveal, { passive: true });
+  window.addEventListener('resize', runReveal);
+  setTimeout(runReveal, 100);
+</script>
+
+</body>
+</html>
